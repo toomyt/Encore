@@ -6,25 +6,27 @@ const router = Router();
 router.get("/:id", (req, res) => {
     console.log("Router got id:", req.params.id)
     const eventId = req.params.id
-    const event = events.find((e) => e.id === eventId);
+    const event = events.find((e) => e.id === eventId && e.status !== "draft");
 
     if (!event) {
         return res.status(404).json({ error: "Not Found", message: `No event with id ${eventId}`});
     }
 
-    res.json({ events });
+    res.json({ event });
 });
 
 router.get("/", (req, res) => {
     const category = req.query.category;
-    let result = events; 
+
+    let result = events.filter((e) => e.status !== "draft");
 
     if (category) {
-        result = events.filter((e) => e.category.toLowerCase() === category.toLowerCase());
+        result = result.filter((e) => e.category.toLowerCase() === category.toLowerCase());
     }
 
     res.json({ events: result, count: result.length });
 
 });
+
 
 export default router; 
