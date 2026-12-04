@@ -17,11 +17,17 @@ router.get("/:id", (req, res) => {
 
 router.get("/", (req, res) => {
     const category = req.query.category;
-
+    const free = req.query.free;
     let result = events.filter((e) => e.status !== "draft");
 
     if (category) {
         result = result.filter((e) => e.category.toLowerCase() === category.toLowerCase());
+    }
+
+    if (free === "true") {
+        result = result.filter((e) => e.is_free);
+    } else if (free === "false") {
+        result = result.filter((e) => !e.is_free);
     }
 
     res.json({ events: result, count: result.length });
